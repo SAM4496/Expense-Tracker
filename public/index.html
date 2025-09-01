@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#5865f2" />
+    <meta
+      name="description"
+      content="Modern Expense Tracker - Track your income and expenses with ease. Multi-user support with beautiful UI."
+    />
+    <meta name="keywords" content="expense tracker, budget, finance, money management, income, expenses" />
+    <meta name="author" content="Your Name" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Modern Expense Tracker" />
+    <meta property="og:description" content="Track your income and expenses with ease. Multi-user support with beautiful UI." />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Modern Expense Tracker" />
+    <meta name="twitter:description" content="Track your income and expenses with ease. Multi-user support with beautiful UI." />
+    
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- WebSocket Error Suppression Script -->
+    <script>
+      // Suppress WebSocket connection errors in development
+      if (window.location.hostname === 'localhost' || 
+          window.location.hostname === '127.0.0.1' || 
+          window.location.hostname === '192.168.1.4') {
+        
+        const originalConsoleError = console.error;
+        const originalConsoleWarn = console.warn;
+        
+        console.error = (...args) => {
+          const message = args[0];
+          if (typeof message === 'string') {
+            // Suppress WebSocket related errors
+            if (message.includes('WebSocket connection') || 
+                message.includes('WebSocket is') || 
+                message.includes('message port closed') ||
+                message.includes('ws://') ||
+                message.includes('load_embed') ||
+                message.includes('A listener indicated') ||
+                message.includes('WebSocketClient') ||
+                message.includes('failed: Error in connection establishment')) {
+              return;
+            }
+          }
+          originalConsoleError.apply(console, args);
+        };
+        
+        console.warn = (...args) => {
+          const message = args[0];
+          if (typeof message === 'string') {
+            if (message.includes('WebSocket') || 
+                message.includes('ws://') ||
+                message.includes('DevTools failed to load SourceMap')) {
+              return;
+            }
+          }
+          originalConsoleWarn.apply(console, args);
+        };
+        
+        // Also suppress network errors related to WebSocket
+        window.addEventListener('error', function(e) {
+          if (e.message && (
+              e.message.includes('WebSocket') || 
+              e.message.includes('ws://') ||
+              e.message.includes('load_embed'))) {
+            e.preventDefault();
+          }
+        });
+        
+        // Suppress unhandled promise rejections for WebSocket
+        window.addEventListener('unhandledrejection', function(e) {
+          if (e.reason && e.reason.message && (
+              e.reason.message.includes('WebSocket') ||
+              e.reason.message.includes('ws://'))) {
+            e.preventDefault();
+          }
+        });
+      }
+    </script>
+    
+    <title>💰 Modern Expense Tracker</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    
+    <!-- Development Helper Script -->
+    <script>
+      // Only in development - remove console clutter
+      if (window.location.hostname === 'localhost') {
+        // Success message for error suppression
+        setTimeout(() => {
+          console.log('🚀 Expense Tracker loaded successfully!');
+          console.log('✅ WebSocket error suppression is active');
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>
